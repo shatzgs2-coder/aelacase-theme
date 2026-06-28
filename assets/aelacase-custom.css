@@ -66,6 +66,25 @@ body,
 .menu-drawer__close-button {
   color: #a0a0a0 !important;
 }
+.menu-drawer__close-button:hover {
+  color: #ff6b9d !important;
+}
+.menu-drawer__menu-item--active,
+.menu-drawer__menu-item:focus,
+.menu-drawer__menu-item:hover {
+  color: #ff6b9d !important;
+  background: rgba(255,107,157,0.05) !important;
+}
+
+/* Mobile hamburger icon */
+.header__icon--menu .icon-hamburger,
+.header__icon--menu .icon-close {
+  color: #a0a0a0 !important;
+}
+.header__icon:hover .icon-hamburger,
+.header__icon:hover .icon-close {
+  color: #ff6b9d !important;
+}
 
 /* Remove the header bottom border gradient */
 .header-wrapper {
@@ -974,44 +993,320 @@ select:focus,
   text-align: center;
 }
 
-/* Responsive */
-@media (max-width: 768px) {
+/* =============================================
+   25. Responsive — Mobile & Tablet
+   ============================================= */
+
+/* --- Mobile: max 749px (Shopify mobile breakpoint) --- */
+@media screen and (max-width: 749px) {
+
+  /* Header */
+  .header {
+    padding: 0 1rem !important;
+    height: 48px !important;
+  }
+  .header__heading-link {
+    font-size: 1.15rem !important;
+  }
+  .header__menu-item {
+    font-size: 0.8rem !important;
+  }
+
+  /* Announcement bar */
+  .announcement-bar {
+    font-size: 0.7rem !important;
+    padding: 0.4rem 0.75rem !important;
+  }
+  .announcement-bar__message {
+    font-size: 0.7rem !important;
+  }
+
+  /* Hero */
+  .aela-hero {
+    min-height: auto;
+    padding: 4rem 1.25rem 2.5rem !important;
+  }
+  .aela-hero-content {
+    max-width: 100%;
+  }
+  .aela-hero-badge {
+    font-size: 0.7rem;
+    padding: 0.3rem 0.75rem;
+    margin-bottom: 1.25rem;
+  }
+  .aela-hero h1 {
+    font-size: clamp(2.2rem, 8vw, 3rem);
+    line-height: 1.15;
+    margin-bottom: 1rem;
+  }
+  .aela-hero-desc {
+    font-size: 0.9rem;
+    line-height: 1.65;
+    max-width: 100%;
+    padding: 0 0.5rem;
+  }
+  .aela-hero-cta {
+    flex-direction: column;
+    gap: 0.75rem;
+    width: 100%;
+    max-width: 280px;
+    margin: 0 auto;
+  }
+  .aela-hero-cta .button {
+    width: 100%;
+    text-align: center;
+  }
+
+  /* Hero stats - 2x2 grid on mobile */
+  .aela-hero-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem 1.5rem;
+    margin-top: 2.5rem;
+  }
+  .aela-stat-num {
+    font-size: 1.35rem;
+  }
+  .aela-stat-label {
+    font-size: 0.7rem;
+  }
+
+  /* Sections */
+  .section {
+    padding: 2.5rem 1.25rem !important;
+  }
+  .section-label {
+    font-size: 0.68rem !important;
+    letter-spacing: 2px !important;
+  }
+  .section-title,
+  .rich-text__heading {
+    font-size: clamp(1.5rem, 5vw, 2rem) !important;
+    margin-bottom: 0.75rem !important;
+  }
+  .section-desc,
+  .rich-text__text {
+    font-size: 0.9rem !important;
+    max-width: 100% !important;
+  }
+
+  /* Buttons */
+  .button {
+    font-size: 0.85rem !important;
+    padding: 0.7rem 1.5rem !important;
+  }
+
+  /* Product cards */
+  .card--card {
+    border-radius: 14px !important;
+  }
+  .card__information {
+    padding: 1rem !important;
+  }
+  .card__heading {
+    font-size: 0.85rem !important;
+  }
+  .price__regular .price-item,
+  .price-item--regular {
+    font-size: 0.95rem !important;
+  }
+
+  /* Product grid gap */
+  .grid {
+    gap: 0.75rem !important;
+  }
+  .grid--2-col-tablet-down .grid__item {
+    padding: 0.25rem !important;
+  }
+
+  /* Brand story */
   .aela-story-grid {
-    grid-template-columns: 1fr;
-    gap: 2rem;
+    gap: 1.5rem;
+    margin-top: 2rem;
+  }
+  .aela-story-image {
+    aspect-ratio: 3/2;
+    border-radius: 16px;
+  }
+  .aela-story-image-inner {
+    font-size: 2.5rem;
+  }
+  .aela-story-text h3 {
+    font-size: 1.25rem;
+  }
+  .aela-story-text p {
+    font-size: 0.9rem;
+    line-height: 1.65;
+  }
+  .aela-values-grid {
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+  }
+  .aela-value-card {
+    padding: 1.25rem;
+  }
+  .aela-value-card h4 {
+    font-size: 0.88rem;
+  }
+
+  /* Features grid */
+  .aela-features-grid {
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+  .aela-feature-card {
+    padding: 1.5rem;
+    border-radius: 16px;
+  }
+  .aela-feature-icon {
+    font-size: 2rem;
+    margin-bottom: 0.75rem;
+  }
+  .aela-feature-card h4 {
+    font-size: 0.95rem;
+  }
+  .aela-feature-card p {
+    font-size: 0.8rem;
+  }
+
+  /* Shipping preorder card */
+  .aela-preorder-card {
+    padding: 1.5rem;
+    margin-top: 1.5rem;
+  }
+  .aela-preorder-card p {
+    font-size: 0.8rem !important;
+  }
+  .aela-preorder-card h4 {
+    font-size: 1rem !important;
+  }
+
+  /* Newsletter */
+  .newsletter__wrapper {
+    padding: 3rem 1.25rem !important;
+  }
+  .newsletter__wrapper .newsletter-form__field-wrapper {
+    max-width: 100% !important;
+  }
+  .newsletter__wrapper .field__input {
+    font-size: 0.85rem !important;
+    padding: 0.75rem 1rem !important;
+  }
+
+  /* Footer */
+  .footer {
+    padding: 2.5rem 1.25rem 1.5rem !important;
+  }
+  .footer-block__heading {
+    font-size: 0.75rem !important;
+    margin-bottom: 1rem !important;
+  }
+  .footer-block__details-content .list-menu__item--link {
+    font-size: 0.8rem !important;
+  }
+  .footer__content-bottom {
+    padding-top: 1.5rem !important;
+  }
+  .footer__copyright {
+    font-size: 0.72rem !important;
+  }
+
+  /* Featured collection */
+  .featured-collection .title {
+    font-size: clamp(1.5rem, 5vw, 2rem) !important;
+  }
+
+  /* Cart drawer */
+  .cart-drawer {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+}
+
+/* --- Tablet: 750px - 989px --- */
+@media screen and (min-width: 750px) and (max-width: 989px) {
+
+  /* Hero */
+  .aela-hero {
+    min-height: 80vh;
+    padding: 5rem 2rem 3.5rem !important;
+  }
+  .aela-hero h1 {
+    font-size: clamp(2.5rem, 5vw, 3.5rem);
   }
   .aela-hero-stats {
-    gap: 1.5rem;
+    gap: 2rem;
+    margin-top: 3rem;
   }
   .aela-stat-num {
     font-size: 1.5rem;
   }
-  .aela-values-grid {
-    grid-template-columns: 1fr;
+
+  /* Sections */
+  .section {
+    padding: 4rem 2rem !important;
   }
+
+  /* Features grid - 2 columns */
   .aela-features-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
   }
-  .aela-hero {
-    padding: 3.5rem 1.5rem 2.5rem;
+
+  /* Brand story */
+  .aela-story-grid {
+    gap: 2.5rem;
+  }
+  .aela-story-image-inner {
+    font-size: 3rem;
+  }
+
+  /* Product grid */
+  .grid--4-col-desktop .grid__item {
+    padding: 0.5rem !important;
+  }
+
+  /* Product cards */
+  .card__heading {
+    font-size: 0.88rem !important;
+  }
+  .card__information {
+    padding: 1rem !important;
+  }
+
+  /* Footer */
+  .footer {
+    padding: 3rem 2rem 1.5rem !important;
   }
 }
 
-/* --- 25. Media queries for responsive layout --- */
-@media (max-width: 768px) {
-  .banner__content {
-    padding: 3.5rem 1.5rem !important;
+/* --- Desktop: 990px+ --- */
+@media screen and (min-width: 990px) {
+
+  /* Ensure 4-col product grid looks right */
+  .grid--4-col-desktop .grid__item {
+    padding: 0.75rem !important;
   }
 
-  .banner__heading.h0 {
-    font-size: clamp(2rem, 6vw, 2.8rem) !important;
+  /* Featured collection section spacing */
+  .featured-collection {
+    padding: 0 !important;
   }
 
-  .footer {
-    padding: 3rem 1.5rem 1.5rem !important;
+  /* Collection intro section */
+  .rich-text.content-container {
+    padding: 0 2rem !important;
   }
 
-  .section {
-    padding: 3rem 1.5rem !important;
+  /* Content sections */
+  .custom-liquid-section {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+
+  /* Ensure page-width container works */
+  .page-width {
+    padding-left: 2rem !important;
+    padding-right: 2rem !important;
   }
 }
