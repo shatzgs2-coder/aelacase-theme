@@ -1,49 +1,57 @@
 {
   "sections": {
-    "image_banner": {
-      "type": "image-banner",
+    "hero": {
+      "type": "custom-liquid",
+      "settings": {
+        "custom_liquid": "{% render 'aela-hero' %}",
+        "color_scheme": "scheme-1",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "collection_intro": {
+      "type": "rich-text",
       "blocks": {
+        "caption": {
+          "type": "caption",
+          "settings": {
+            "caption": "Collection",
+            "text_style": "uppercase",
+            "text_size": "small"
+          }
+        },
         "heading": {
           "type": "heading",
           "settings": {
-            "heading": "aelacase — Premium Phone Cases",
-            "heading_size": "h0"
+            "heading": "Find Your Perfect Case",
+            "heading_size": "h2"
           }
         },
-        "button": {
-          "type": "buttons",
+        "text": {
+          "type": "text",
           "settings": {
-            "button_label_1": "Shop Now",
-            "button_link_1": "shopify://collections/all",
-            "button_style_secondary_1": false,
-            "button_label_2": "",
-            "button_link_2": "",
-            "button_style_secondary_2": false
+            "text": "<p>Browse our complete collection of 33 unique designs. Every case is crafted with premium materials and attention to detail.</p>"
           }
         }
       },
       "block_order": [
+        "caption",
         "heading",
-        "button"
+        "text"
       ],
       "settings": {
-        "image": "",
-        "image_overlay_opacity": 60,
-        "image_height": "medium",
-        "desktop_content_position": "middle-center",
-        "show_text_box": true,
-        "image_behavior": "none",
-        "desktop_content_alignment": "center",
-        "color_scheme": "scheme-4",
-        "mobile_content_alignment": "center",
-        "stack_images_on_mobile": false,
-        "show_text_below": false
+        "full_width": false,
+        "color_scheme": "scheme-1",
+        "desktop_content_position": "center",
+        "content_alignment": "center",
+        "padding_top": 60,
+        "padding_bottom": 20
       }
     },
     "featured_collection": {
       "type": "featured-collection",
       "settings": {
-        "title": "Featured",
+        "title": "",
         "heading_size": "h2",
         "description": "",
         "show_description": false,
@@ -64,13 +72,73 @@
         "show_rating": false,
         "quick_add": "none",
         "columns_mobile": "2",
-        "padding_top": 44,
-        "padding_bottom": 36
+        "padding_top": 20,
+        "padding_bottom": 60
+      }
+    },
+    "brand_story": {
+      "type": "custom-liquid",
+      "settings": {
+        "custom_liquid": "{% render 'aela-brand-story' %}",
+        "color_scheme": "scheme-2",
+        "padding_top": 60,
+        "padding_bottom": 60
+      }
+    },
+    "features": {
+      "type": "custom-liquid",
+      "settings": {
+        "custom_liquid": "{% render 'aela-features' %}",
+        "color_scheme": "scheme-2",
+        "padding_top": 0,
+        "padding_bottom": 60
+      }
+    },
+    "shipping": {
+      "type": "custom-liquid",
+      "settings": {
+        "custom_liquid": "{% render 'aela-shipping' %}",
+        "color_scheme": "scheme-1",
+        "padding_top": 60,
+        "padding_bottom": 60
+      }
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "blocks": {
+        "heading": {
+          "type": "heading",
+          "settings": {
+            "heading": "Get Early Access",
+            "heading_size": "h2"
+          }
+        },
+        "paragraph": {
+          "type": "paragraph",
+          "settings": {
+            "text": "<p>Be the first to know about new designs, exclusive discounts, and style inspiration.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading",
+        "paragraph"
+      ],
+      "settings": {
+        "color_scheme": "scheme-3",
+        "full_width": false,
+        "padding_top": 20,
+        "padding_bottom": 60
       }
     }
   },
   "order": [
-    "image_banner",
-    "featured_collection"
+    "hero",
+    "collection_intro",
+    "featured_collection",
+    "brand_story",
+    "features",
+    "shipping",
+    "newsletter"
   ]
 }

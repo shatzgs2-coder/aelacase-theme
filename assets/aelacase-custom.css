@@ -1,16 +1,1017 @@
-:root {
-  --aelacase-charcoal: #1A1A1A;
-  --aelacase-warm-white: #FAF7F2;
-  --aelacase-terracotta: #E07856;
-  --aelacase-sage: #A8C5A0;
-  --aelacase-rose: #D4A5A5;
-}
+/* =============================================
+   aelacase Dark Theme — Complete Style Override
+   Matching aelacase-website/index.html
+   ============================================= */
+
+/* --- 1. Global Reset & Base --- */
 html { scroll-behavior: smooth; }
-.button { transition: all 0.3s ease !important; }
-.button:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0,0,0,0.15) !important; }
-.card--card { transition: transform 0.3s ease, box-shadow 0.3s ease !important; }
-.card--card:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(0,0,0,0.08) !important; }
-.card__media .media img { transition: transform 0.5s ease !important; }
-.card--card:hover .card__media .media img { transform: scale(1.05); }
-.badge { border-radius: 4px !important; font-size: 11px !important; letter-spacing: 0.5px !important; text-transform: uppercase !important; }
-.price__regular .price-item { font-weight: 600; }
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif !important;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Override Dawn's grey footer/background */
+body,
+.gradient,
+.color-scheme-1,
+.color-scheme-2,
+.color-scheme-3,
+.color-scheme-4,
+.color-scheme-5 {
+  background: #0a0a0a !important;
+}
+
+/* --- 2. Header --- */
+.shopify-section-header-sticky,
+.header-wrapper {
+  background: rgba(10,10,10,0.85) !important;
+  backdrop-filter: blur(20px) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
+  border-bottom: 1px solid #2a2a2a !important;
+}
+
+.header {
+  padding: 0 2rem !important;
+  height: 64px !important;
+}
+
+.header__heading-link {
+  font-family: 'Playfair Display', serif !important;
+  font-size: 1.5rem !important;
+  font-weight: 600 !important;
+  color: #ff6b9d !important;
+  text-decoration: none !important;
+  letter-spacing: -0.5px !important;
+}
+
+.header__heading-link span { color: #e8e8e8 !important; font-weight: 300 !important; }
+
+.header__menu-item {
+  color: #a0a0a0 !important;
+  font-size: 0.875rem !important;
+  font-weight: 500 !important;
+  transition: color 0.2s !important;
+}
+.header__menu-item:hover { color: #ff6b9d !important; text-decoration: none !important; }
+
+/* Mobile menu drawer */
+.menu-drawer__inner-container {
+  background: #0a0a0a !important;
+}
+.menu-drawer__menu-item {
+  color: #e8e8e8 !important;
+}
+.menu-drawer__close-button {
+  color: #a0a0a0 !important;
+}
+
+/* Remove the header bottom border gradient */
+.header-wrapper {
+  box-shadow: none !important;
+}
+
+/* --- 3. Announcement Bar --- */
+.announcement-bar {
+  background: linear-gradient(135deg, rgba(255,107,157,0.12), rgba(196,77,255,0.08)) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  border-bottom: 1px solid rgba(255,107,157,0.12) !important;
+  font-size: 0.78rem !important;
+  font-weight: 500 !important;
+  color: #e8e8e8 !important;
+  padding: 0.5rem 1rem !important;
+  min-height: auto !important;
+}
+
+.announcement-bar__message {
+  color: #e8e8e8 !important;
+  font-size: 0.78rem !important;
+  padding: 0 !important;
+}
+.announcement-bar__message strong { color: #ff6b9d !important; }
+.announcement-bar__link {
+  color: #e8e8e8 !important;
+  text-decoration: underline !important;
+  text-underline-offset: 3px !important;
+}
+.announcement-bar__link:hover { color: #ff6b9d !important; }
+
+/* --- 4. Hero Banner (image-banner section) --- */
+.banner {
+  min-height: 100vh !important;
+  overflow: hidden !important;
+}
+
+/* Radial gradient background (replaces image overlay) */
+.banner::before {
+  content: '' !important;
+  position: absolute !important;
+  inset: 0 !important;
+  background:
+    radial-gradient(ellipse at 50% 50%, rgba(255,107,157,0.08) 0%, transparent 60%),
+    radial-gradient(ellipse at 20% 80%, rgba(196,77,255,0.06) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 20%, rgba(77,201,246,0.06) 0%, transparent 50%) !important;
+  z-index: 0 !important;
+}
+
+.banner__media,
+.banner__media::after {
+  display: none !important;
+}
+
+.banner__content {
+  z-index: 1 !important;
+  padding: 6rem 2rem 4rem !important;
+}
+
+.banner__box {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  max-width: 800px !important;
+  min-width: auto !important;
+  padding: 0 !important;
+}
+
+/* Gradient heading */
+.banner__heading {
+  font-family: 'Playfair Display', serif !important;
+  font-size: clamp(3rem, 7vw, 5.5rem) !important;
+  font-weight: 600 !important;
+  line-height: 1.05 !important;
+  margin-bottom: 1.5rem !important;
+  background: linear-gradient(135deg, #ff6b9d, #c44dff, #4dc9f6) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  background-clip: text !important;
+}
+
+/* Override Dawn's default heading sizes */
+.banner__heading.h0 { font-size: clamp(3rem, 7vw, 5.5rem) !important; }
+
+/* Hero description text */
+.banner__text {
+  color: #a0a0a0 !important;
+  font-size: 1.15rem !important;
+  font-weight: 300 !important;
+  line-height: 1.7 !important;
+  max-width: 560px !important;
+  margin: 0 auto 2.5rem !important;
+}
+
+/* Hero badge */
+.banner__text--badge {
+  display: inline-block !important;
+  padding: 0.4rem 1rem !important;
+  background: rgba(255,107,157,0.1) !important;
+  color: #ff6b9d !important;
+  border-radius: 50px !important;
+  font-size: 0.8rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.5px !important;
+}
+
+/* --- 5. Buttons --- */
+.button,
+.shopify-challenge__button,
+.customer button {
+  border-radius: 50px !important;
+  font-weight: 600 !important;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif !important;
+  font-size: 0.95rem !important;
+  padding: 0.85rem 2rem !important;
+  transition: all 0.25s !important;
+  min-width: auto !important;
+  min-height: auto !important;
+}
+
+/* Primary button — gradient */
+.button--primary,
+.shopify-challenge__button {
+  background: linear-gradient(135deg, #ff6b9d, #c44dff) !important;
+  color: #ffffff !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+.button--primary:hover,
+.shopify-challenge__button:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 8px 30px rgba(255,107,157,0.3) !important;
+  background: linear-gradient(135deg, #ff6b9d, #c44dff) !important;
+}
+.button--primary::after,
+.button--primary::before {
+  display: none !important;
+}
+
+/* Secondary/outline button */
+.button--secondary {
+  background: transparent !important;
+  border: 1.5px solid #2a2a2a !important;
+  color: #e8e8e8 !important;
+  box-shadow: none !important;
+}
+.button--secondary:hover {
+  border-color: #ff6b9d !important;
+  color: #ff6b9d !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.button--secondary::after,
+.button--secondary::before {
+  display: none !important;
+}
+
+/* --- 6. Section Styles --- */
+.section {
+  padding: 6rem 2rem !important;
+}
+
+.section-label {
+  font-size: 0.75rem !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 3px !important;
+  color: #ff6b9d !important;
+  margin-bottom: 0.75rem !important;
+}
+
+.section-title {
+  font-family: 'Playfair Display', serif !important;
+  font-size: clamp(2rem, 4vw, 3rem) !important;
+  font-weight: 600 !important;
+  line-height: 1.2 !important;
+  margin-bottom: 1rem !important;
+  color: #e8e8e8 !important;
+}
+
+.section-desc {
+  color: #a0a0a0 !important;
+  font-size: 1.05rem !important;
+  max-width: 600px !important;
+  font-weight: 300 !important;
+}
+
+/* Rich text section styling */
+.rich-text__heading {
+  font-family: 'Playfair Display', serif !important;
+  font-size: clamp(2rem, 4vw, 3rem) !important;
+  font-weight: 600 !important;
+  line-height: 1.2 !important;
+  color: #e8e8e8 !important;
+}
+.rich-text__caption {
+  color: #ff6b9d !important;
+  font-size: 0.75rem !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 3px !important;
+}
+.rich-text__text {
+  color: #a0a0a0 !important;
+  font-size: 1.05rem !important;
+  font-weight: 300 !important;
+}
+.rich-text.content-container {
+  background: transparent !important;
+}
+
+/* --- 7. Product Cards --- */
+.card-wrapper { color: inherit !important; }
+
+.card--card {
+  background: #161616 !important;
+  border: 1px solid #2a2a2a !important;
+  border-radius: 20px !important;
+  transition: all 0.3s !important;
+}
+
+.card--card:after {
+  box-shadow: none !important;
+}
+
+.card--card:hover {
+  transform: translateY(-4px) !important;
+  border-color: #ff6b9d !important;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.4) !important;
+}
+
+/* Card image area */
+.card__inner {
+  background: #111111 !important;
+}
+
+.card--card .card__inner .card__media {
+  border-bottom-right-radius: 0 !important;
+  border-bottom-left-radius: 0 !important;
+}
+
+.card__media .media img {
+  transition: transform 0.4s !important;
+  object-fit: cover !important;
+}
+
+.card--card:hover .card__media .media img {
+  transform: scale(1.05) !important;
+}
+
+/* Card information */
+.card__information {
+  padding: 1.25rem !important;
+  color: #e8e8e8 !important;
+}
+
+.card__heading {
+  font-size: 0.95rem !important;
+  font-weight: 600 !important;
+  line-height: 1.35 !important;
+  margin-bottom: 0.75rem !important;
+}
+
+.card__heading a {
+  color: #e8e8e8 !important;
+  text-decoration: none !important;
+}
+.card__heading a:hover { color: #ff6b9d !important; }
+
+/* Vendor/type line */
+.card__information .caption {
+  font-size: 0.7rem !important;
+  font-weight: 600 !important;
+  color: #ff6b9d !important;
+  text-transform: uppercase !important;
+  letter-spacing: 1px !important;
+}
+
+/* Price */
+.price__regular .price-item,
+.price-item--regular {
+  font-size: 1.1rem !important;
+  font-weight: 700 !important;
+  color: #e8e8e8 !important;
+}
+
+.price--on-sale .price-item--regular {
+  font-size: 0.8rem !important;
+  color: #707070 !important;
+  text-decoration: line-through !important;
+}
+
+.price--on-sale .price__sale .price-item {
+  color: #ff6b9d !important;
+}
+
+/* --- 8. Badges --- */
+.badge {
+  border-radius: 50px !important;
+  font-size: 0.7rem !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.5px !important;
+  padding: 0.35rem 0.75rem !important;
+  border: none !important;
+}
+
+.badge--bottom-left {
+  position: absolute !important;
+  top: 12px !important;
+  right: 12px !important;
+  bottom: auto !important;
+  left: auto !important;
+}
+
+/* Sale badge */
+.color-scheme-5 .badge,
+.badge.color-scheme-5 {
+  background: #ff6b9d !important;
+  color: #ffffff !important;
+}
+
+/* Sold out badge */
+.color-scheme-3 .badge,
+.badge.color-scheme-3 {
+  background: #4dc9f6 !important;
+  color: #0a0a0a !important;
+}
+
+/* --- 9. Product Grid --- */
+.collection .grid--4-col-desktop .grid__item {
+  padding: 0.75rem !important;
+}
+
+@media screen and (max-width: 749px) {
+  .collection .grid--2-col-tablet-down .grid__item {
+    padding: 0.5rem !important;
+  }
+}
+
+/* --- 10. Collection/Product page header --- */
+.collection-hero__title {
+  font-family: 'Playfair Display', serif !important;
+  color: #e8e8e8 !important;
+}
+.collection-hero__description {
+  color: #a0a0a0 !important;
+}
+
+/* --- 11. Featured Collection Section --- */
+.featured-collection .title {
+  font-family: 'Playfair Display', serif !important;
+  font-size: clamp(2rem, 4vw, 3rem) !important;
+  font-weight: 600 !important;
+  color: #e8e8e8 !important;
+}
+
+/* View all button */
+.featured-collection .button {
+  margin-top: 2rem !important;
+}
+
+/* Collection page grid */
+.collection .grid {
+  gap: 1.5rem !important;
+}
+
+/* --- 12. Footer --- */
+.footer {
+  background: #111111 !important;
+  border-top: 1px solid #2a2a2a !important;
+  padding: 4rem 2rem 2rem !important;
+}
+
+.footer-block__heading {
+  font-size: 0.8rem !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 1px !important;
+  color: #a0a0a0 !important;
+  margin-bottom: 1.25rem !important;
+}
+
+.footer-block__details-content .list-menu__item--link {
+  color: #707070 !important;
+  font-size: 0.85rem !important;
+  padding: 0 !important;
+  margin-bottom: 0.6rem !important;
+  transition: color 0.2s !important;
+  text-decoration: none !important;
+}
+.footer-block__details-content .list-menu__item--link:hover {
+  color: #ff6b9d !important;
+}
+
+.footer__content-bottom {
+  border-top: 1px solid #2a2a2a !important;
+  padding-top: 2rem !important;
+}
+
+.footer__copyright {
+  color: #707070 !important;
+  font-size: 0.8rem !important;
+}
+
+.footer__localization {
+  color: #707070 !important;
+}
+
+/* Footer brand area */
+.footer-block__brand-info h2 {
+  font-family: 'Playfair Display', serif !important;
+  font-size: 1.5rem !important;
+  color: #ff6b9d !important;
+}
+.footer-block__brand-info .rte {
+  color: #707070 !important;
+  font-size: 0.85rem !important;
+  font-weight: 300 !important;
+  line-height: 1.6 !important;
+}
+
+/* Footer newsletter */
+.footer-block--newsletter h2 {
+  font-size: 0.8rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 1px !important;
+  color: #a0a0a0 !important;
+  text-transform: uppercase !important;
+}
+
+.footer-block__newsletter .field__input {
+  background: #161616 !important;
+  border: 1.5px solid #2a2a2a !important;
+  border-radius: 50px !important;
+  color: #e8e8e8 !important;
+  font-size: 0.9rem !important;
+  font-family: 'Inter', sans-serif !important;
+}
+.footer-block__newsletter .field__input:focus {
+  border-color: #ff6b9d !important;
+}
+.footer-block__newsletter .field__input::placeholder {
+  color: #707070 !important;
+  opacity: 1 !important;
+}
+
+/* Social icons */
+.list-social__item .icon {
+  color: #707070 !important;
+}
+.list-social__item:hover .icon {
+  color: #ff6b9d !important;
+}
+
+/* --- 13. Newsletter Section --- */
+.newsletter__wrapper {
+  text-align: center !important;
+  padding: 5rem 2rem !important;
+  background: linear-gradient(135deg, rgba(255,107,157,0.05), rgba(196,77,255,0.05)) !important;
+}
+
+.newsletter__wrapper .newsletter-form__field-wrapper {
+  max-width: 460px !important;
+  margin: 2rem auto 0 !important;
+}
+
+.newsletter__wrapper .field__input {
+  background: #161616 !important;
+  border: 1.5px solid #2a2a2a !important;
+  border-radius: 50px !important;
+  color: #e8e8e8 !important;
+  font-size: 0.9rem !important;
+  font-family: 'Inter', sans-serif !important;
+  padding: 0.85rem 1.25rem !important;
+}
+.newsletter__wrapper .field__input:focus {
+  border-color: #ff6b9d !important;
+  box-shadow: none !important;
+}
+
+.newsletter-form__button {
+  border-radius: 50px !important;
+}
+
+/* --- 14. Multicolumn (Features Section) --- */
+.multicolumn .multicolumn-card {
+  background: #161616 !important;
+  border: 1px solid #2a2a2a !important;
+  border-radius: 20px !important;
+  padding: 2rem !important;
+  transition: border-color 0.3s !important;
+}
+.multicolumn .multicolumn-card:hover {
+  border-color: #ff6b9d !important;
+}
+
+.multicolumn-card__info {
+  padding: 1rem 0 0 !important;
+}
+
+.multicolumn-card__info h3 {
+  color: #e8e8e8 !important;
+  font-size: 1.05rem !important;
+  font-weight: 600 !important;
+}
+
+.multicolumn-card__info .rte {
+  color: #707070 !important;
+  font-size: 0.85rem !important;
+  font-weight: 300 !important;
+  line-height: 1.6 !important;
+}
+
+/* --- 15. Brand Story / Custom Liquid Sections --- */
+.custom-liquid-section {
+  padding: 6rem 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.custom-liquid-section.alt-bg {
+  background: #111111;
+}
+
+.custom-liquid-section .section-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  color: #ff6b9d;
+  margin-bottom: 0.75rem;
+}
+
+.custom-liquid-section .section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 600;
+  line-height: 1.2;
+  margin-bottom: 1rem;
+  color: #e8e8e8;
+}
+
+.custom-liquid-section .section-desc {
+  color: #a0a0a0;
+  font-size: 1.05rem;
+  max-width: 600px;
+  font-weight: 300;
+}
+
+/* --- 16. Cart Drawer --- */
+cart-drawer {
+  background: #0a0a0a !important;
+}
+
+.cart-drawer {
+  background: #0a0a0a !important;
+  border-left: 1px solid #2a2a2a !important;
+}
+
+.cart-drawer__header {
+  border-bottom: 1px solid #2a2a2a !important;
+}
+
+.drawer__heading {
+  color: #e8e8e8 !important;
+  font-family: 'Playfair Display', serif !important;
+}
+
+.cart-drawer .cart-item {
+  border-bottom: 1px solid #2a2a2a !important;
+}
+
+.cart-item__name {
+  color: #e8e8e8 !important;
+}
+
+.cart-item__price {
+  color: #ff6b9d !important;
+}
+
+.cart-drawer__footer {
+  border-top: 1px solid #2a2a2a !important;
+}
+
+.cart-drawer .totals {
+  color: #e8e8e8 !important;
+}
+
+.cart-drawer .totals__total-value {
+  color: #ff6b9d !important;
+  font-weight: 700 !important;
+}
+
+/* --- 17. Cart Notification --- */
+.cart-notification {
+  background: #0a0a0a !important;
+  border: 1px solid #2a2a2a !important;
+}
+
+.cart-notification__header {
+  border-bottom: 1px solid #2a2a2a !important;
+}
+
+.cart-notification__heading {
+  color: #e8e8e8 !important;
+}
+
+/* --- 18. Product Page (for future) --- */
+.product__title h1 {
+  font-family: 'Playfair Display', serif !important;
+  color: #e8e8e8 !important;
+}
+
+.product__description {
+  color: #a0a0a0 !important;
+}
+
+.product-form__input .form__label {
+  color: #a0a0a0 !important;
+}
+
+select,
+.field__input,
+.select__select {
+  background: #161616 !important;
+  border: 1.5px solid #2a2a2a !important;
+  color: #e8e8e8 !important;
+  border-radius: 8px !important;
+}
+
+select:focus,
+.field__input:focus,
+.select__select:focus {
+  border-color: #ff6b9d !important;
+  box-shadow: none !important;
+}
+
+/* --- 19. Quantity Input --- */
+.quantity {
+  background: #161616 !important;
+  border: 1px solid #2a2a2a !important;
+  border-radius: 8px !important;
+}
+
+.quantity__input {
+  color: #e8e8e8 !important;
+  background: transparent !important;
+}
+
+.quantity__button {
+  color: #a0a0a0 !important;
+  background: transparent !important;
+}
+.quantity__button:hover {
+  color: #ff6b9d !important;
+}
+
+/* --- 20. Modals / Popups --- */
+.modal__toggle {
+  color: #a0a0a0 !important;
+}
+
+.search-modal {
+  background: rgba(10,10,10,0.95) !important;
+  backdrop-filter: blur(20px) !important;
+}
+
+.search-modal__form .field__input {
+  background: #161616 !important;
+  border-color: #2a2a2a !important;
+  color: #e8e8e8 !important;
+}
+.search-modal__form .field__input:focus {
+  border-color: #ff6b9d !important;
+}
+
+/* --- 21. Predictive Search --- */
+.predictive-search {
+  background: #0a0a0a !important;
+  border: 1px solid #2a2a2a !important;
+}
+
+.predictive-search__heading {
+  color: #a0a0a0 !important;
+}
+
+.predictive-search__item-heading {
+  color: #e8e8e8 !important;
+}
+
+.predictive-search__item-price {
+  color: #ff6b9d !important;
+}
+
+/* --- 22. Pagination --- */
+.pagination__item {
+  color: #a0a0a0 !important;
+}
+.pagination__item--current {
+  background: #ff6b9d !important;
+  color: #ffffff !important;
+}
+.pagination__item:hover {
+  color: #ff6b9d !important;
+}
+
+/* --- 23. Facets (Filters) --- */
+.facets__summary {
+  color: #e8e8e8 !important;
+}
+
+.facets__display {
+  background: #0a0a0a !important;
+  border: 1px solid #2a2a2a !important;
+}
+
+.facets__label {
+  color: #a0a0a0 !important;
+}
+
+.facet-checkbox {
+  color: #a0a0a0 !important;
+}
+
+/* --- 24. Custom Page Sections (Hero, Story, Features, Shipping) --- */
+
+/* Hero */
+.aela-hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 6rem 2rem 4rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.aela-hero-bg {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 50%, rgba(255,107,157,0.08) 0%, transparent 60%),
+              radial-gradient(ellipse at 20% 80%, rgba(196,77,255,0.06) 0%, transparent 50%),
+              radial-gradient(ellipse at 80% 20%, rgba(77,201,246,0.06) 0%, transparent 50%);
+  z-index: 0;
+}
+
+.aela-hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 800px;
+}
+
+.aela-hero-badge {
+  display: inline-block;
+  padding: 0.4rem 1rem;
+  background: rgba(255,107,157,0.1);
+  color: #ff6b9d;
+  border-radius: 50px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  margin-bottom: 2rem;
+  letter-spacing: 0.5px;
+}
+
+.aela-hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(3rem, 7vw, 5.5rem);
+  font-weight: 600;
+  line-height: 1.05;
+  margin-bottom: 1.5rem;
+  background: linear-gradient(135deg, #ff6b9d, #c44dff, #4dc9f6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.aela-hero-desc {
+  font-size: 1.15rem;
+  color: #a0a0a0;
+  max-width: 560px;
+  margin: 0 auto 2.5rem;
+  font-weight: 300;
+  line-height: 1.7;
+}
+
+.aela-hero-cta {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.aela-hero-stats {
+  display: flex;
+  gap: 3rem;
+  margin-top: 4rem;
+  position: relative;
+  z-index: 1;
+}
+
+.aela-stat { text-align: center; }
+.aela-stat-num { font-size: 2rem; font-weight: 700; color: #e8e8e8; }
+.aela-stat-label { font-size: 0.8rem; color: #707070; margin-top: 0.25rem; font-weight: 500; }
+
+/* Brand Story */
+.aela-story-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+  margin-top: 3rem;
+}
+
+.aela-story-image {
+  background: linear-gradient(135deg, #ff6b9d, #c44dff);
+  border-radius: 24px;
+  aspect-ratio: 4/5;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.aela-story-image-inner {
+  font-family: 'Playfair Display', serif;
+  font-size: 4rem;
+  color: rgba(255,255,255,0.12);
+  text-align: center;
+  line-height: 1.2;
+}
+
+.aela-story-text h3 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  color: #e8e8e8;
+}
+.aela-story-text p {
+  color: #a0a0a0;
+  margin-bottom: 1.25rem;
+  font-weight: 300;
+  line-height: 1.8;
+}
+
+.aela-values-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.aela-value-card {
+  background: #161616;
+  border: 1px solid #2a2a2a;
+  border-radius: 16px;
+  padding: 1.5rem;
+  transition: border-color 0.3s;
+}
+.aela-value-card:hover { border-color: #ff6b9d; }
+.aela-value-card .aela-icon { font-size: 1.5rem; margin-bottom: 0.5rem; }
+.aela-value-card h4 { font-size: 0.95rem; font-weight: 600; margin-bottom: 0.25rem; color: #e8e8e8; }
+.aela-value-card p { font-size: 0.8rem; color: #707070; margin: 0; font-weight: 300; }
+
+/* Features Grid */
+.aela-features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+  margin-top: 3rem;
+}
+
+.aela-feature-card {
+  background: #161616;
+  border: 1px solid #2a2a2a;
+  border-radius: 20px;
+  padding: 2rem;
+  text-align: center;
+  transition: border-color 0.3s;
+}
+.aela-feature-card:hover { border-color: #ff6b9d; }
+.aela-feature-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+.aela-feature-card h4 { font-size: 1.05rem; font-weight: 600; margin-bottom: 0.5rem; color: #e8e8e8; }
+.aela-feature-card p { font-size: 0.85rem; color: #707070; font-weight: 300; line-height: 1.6; }
+
+/* Shipping Cards */
+.aela-shipping-info-card {
+  background: #161616;
+  border: 1px solid #2a2a2a;
+  border-radius: 20px;
+  padding: 2rem;
+  text-align: center;
+  margin-top: 2.5rem;
+}
+
+.aela-preorder-card {
+  background: #161616;
+  border: 1px solid #2a2a2a;
+  border-radius: 20px;
+  padding: 2rem;
+  margin-top: 2.5rem;
+  text-align: center;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .aela-story-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  .aela-hero-stats {
+    gap: 1.5rem;
+  }
+  .aela-stat-num {
+    font-size: 1.5rem;
+  }
+  .aela-values-grid {
+    grid-template-columns: 1fr;
+  }
+  .aela-features-grid {
+    grid-template-columns: 1fr;
+  }
+  .aela-hero {
+    padding: 4rem 1.5rem 3rem;
+  }
+}
+
+/* --- 25. Media queries for responsive layout --- */
+@media (max-width: 768px) {
+  .banner__content {
+    padding: 4rem 1.5rem !important;
+  }
+
+  .banner__heading.h0 {
+    font-size: clamp(2.5rem, 8vw, 3.5rem) !important;
+  }
+
+  .footer {
+    padding: 3rem 1.5rem 1.5rem !important;
+  }
+
+  .section {
+    padding: 3rem 1.5rem !important;
+  }
+}
