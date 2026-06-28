@@ -1,0 +1,16 @@
+:root {
+  --aelacase-charcoal: #1A1A1A;
+  --aelacase-warm-white: #FAF7F2;
+  --aelacase-terracotta: #E07856;
+  --aelacase-sage: #A8C5A0;
+  --aelacase-rose: #D4A5A5;
+}
+html { scroll-behavior: smooth; }
+.button { transition: all 0.3s ease !important; }
+.button:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0,0,0,0.15) !important; }
+.card--card { transition: transform 0.3s ease, box-shadow 0.3s ease !important; }
+.card--card:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(0,0,0,0.08) !important; }
+.card__media .media img { transition: transform 0.5s ease !important; }
+.card--card:hover .card__media .media img { transform: scale(1.05); }
+.badge { border-radius: 4px !important; font-size: 11px !important; letter-spacing: 0.5px !important; text-transform: uppercase !important; }
+.price__regular .price-item { font-weight: 600; }
